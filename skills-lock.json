@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "anti-ui-slop": {
+      "commit": "fd7ed59cc7f06e827716d93460fd830fab64a4ac",
+      "computedHash": "f73b0ed4a73238a0490ed147503ac259ec37675029517a5ecc4b38b5465a19b2",
+      "skillPath": "skills/anti-ui-slop/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "antislop-ui": {
+      "commit": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
+      "computedHash": "5f185bcc02f1c0b3948844db7666408ced48ea45cbed89e18b01e96faa4ba34d",
+      "skillPath": "skills/antislop-ui/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

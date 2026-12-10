@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="noereGold" x1="14" y1="8" x2="50" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7D3AD" />
+      <stop offset="50%" stop-color="#B78B45" />
+      <stop offset="100%" stop-color="#D8C19A" />
+    </linearGradient>
+    <linearGradient id="noereCap" x1="25" y1="9" x2="39" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9B7232" />
+      <stop offset="50%" stop-color="#E8D6B3" />
+      <stop offset="100%" stop-color="#B78B45" />
+    </linearGradient>
+  </defs>
+
+  <!-- Forest Luxe Badge Background -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#08251D" stroke="#B78B45" stroke-width="2" />
+
+  <!-- Perfume Atomizer Cap & Collar -->
+  <rect x="24.5" y="9" width="15" height="7" rx="1.6" fill="url(#noereCap)" />
+  <rect x="28" y="16" width="8" height="3.5" fill="#B78B45" />
+
+  <!-- Perfume Flacon Body -->
+  <rect x="14" y="19.5" width="36" height="35" rx="7.5" fill="#123B2C" stroke="url(#noereGold)" stroke-width="2.2" />
+
+  <!-- Subtle Golden Essence Fill Inside Lower Bottle -->
+  <path
+    d="M15.6 41.5 H48.4 V47 A6 6 0 0 1 42.4 53 H21.6 A6 6 0 0 1 15.6 47 Z"
+    fill="#B78B45"
+    fill-opacity="0.32"
+  />
+
+  <!-- Crisp Editorial Serif 'N' Monogram Integrated Inside Flacon -->
+  <path
+    d="M21 26.5 H25.6 L38.4 43.2 V26.5 H43 V27.8 H41.2 V47.5 H37.4 L24.6 30.8 V47.5 H21 V46.2 H22.6 V27.8 H21 V26.5 Z"
+    fill="#FAF5EA"
+  />
+  <!-- Top & Bottom Serif Finials on 'N' -->
+  <rect x="20" y="26.2" width="5.8" height="1.5" rx="0.5" fill="#D8C19A" />
+  <rect x="37.8" y="26.2" width="6.2" height="1.5" rx="0.5" fill="#D8C19A" />
+  <rect x="20" y="46.3" width="6.2" height="1.5" rx="0.5" fill="#D8C19A" />
+</svg>

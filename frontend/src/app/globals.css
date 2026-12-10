@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+:root {
+  --font-luxury: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --noere-bg: #08251d;
+  --noere-surface: #123b2c;
+  --noere-champagne: #d8c19a;
+  --noere-gold: #b78b45;
+  --noere-border: rgba(216, 193, 154, 0.18);
+}
+
+@layer base {
+  html {
+    background-color: var(--noere-bg);
+    color: var(--noere-champagne);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--noere-bg);
+    color: var(--noere-champagne);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.font-luxury {
+  font-family: var(--font-luxury);
+}
+
+.font-editorial {
+  font-family: var(--font-sans);
+}
+
+@keyframes noere-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.noere-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: noere-marquee-scroll 34s linear infinite;
+}
+
+.noere-marquee-container:hover .noere-marquee-track,
+.noere-marquee-container:focus-within .noere-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noere-marquee-track {
+    animation-duration: 90s;
+  }
+}
+
+@keyframes noere-gold-shine {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@keyframes noere-card-glare {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  55%,
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+.noere-shining-code {
+  background: linear-gradient(
+    110deg,
+    #b78b45 0%,
+    #d8c19a 28%,
+    #fff6df 46%,
+    #ffffff 50%,
+    #fff6df 54%,
+    #d8c19a 72%,
+    #b78b45 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: noere-gold-shine 3.2s linear infinite;
+}
+
+.noere-glare-sweep {
+  animation: noere-card-glare 3.8s ease-in-out infinite;
+}
+
+/* Luxury Left-to-Right Color Wipe Button Hover */
+.noere-btn-wipe {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.noere-btn-wipe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.noere-btn-wipe:hover::before,
+.noere-btn-wipe:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.noere-btn-wipe > * {
+  position: relative;
+  z-index: 1;
+}
+
+.noere-btn-beige {
+  background-color: #d8c19a;
+  color: #08251d;
+  border: 1px solid #d8c19a;
+}
+
+.noere-btn-beige::before {
+  background-color: #123b2c;
+}
+
+.noere-btn-beige:hover,
+.noere-btn-beige:focus-visible {
+  color: #faf5ea;
+  border-color: #b78b45;
+}
+
+.noere-btn-forest {
+  background-color: rgba(8, 37, 29, 0.6);
+  color: #d8c19a;
+  border: 1px solid rgba(216, 193, 154, 0.72);
+}
+
+.noere-btn-forest::before {
+  background-color: #d8c19a;
+}
+
+.noere-btn-forest:hover,
+.noere-btn-forest:focus-visible {
+  color: #08251d;
+  border-color: #d8c19a;
+}
+
+.noere-btn-emerald-gold {
+  background-color: #123b2c;
+  color: #d8c19a;
+  border: 1px solid #123b2c;
+}
+
+.noere-btn-emerald-gold::before {
+  background-color: #b78b45;
+}
+
+.noere-btn-emerald-gold:hover,
+.noere-btn-emerald-gold:focus-visible {
+  color: #08251d;
+  border-color: #b78b45;
+}
+
+.noere-btn-gold-emerald {
+  background-color: #b78b45;
+  color: #08251d;
+  border: 1px solid #b78b45;
+}
+
+.noere-btn-gold-emerald::before {
+  background-color: #123b2c;
+}
+
+.noere-btn-gold-emerald:hover,
+.noere-btn-gold-emerald:focus-visible {
+  color: #d8c19a;
+  border-color: #123b2c;
+}
