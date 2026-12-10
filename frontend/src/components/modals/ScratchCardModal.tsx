@@ -11,6 +11,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, X } from "lucide-react";
 import { WELCOME_PROMO } from "@/constants/navigation";
+import { useIntro } from "@/components/providers/IntroProvider";
 
 function drawBrushedChampagneFoil(
   canvas: HTMLCanvasElement,
@@ -95,6 +96,7 @@ function drawBrushedChampagneFoil(
 
 export function ScratchCardModal() {
   const pathname = usePathname();
+  const { introCompleted } = useIntro();
   const [open, setOpen] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -106,15 +108,15 @@ export function ScratchCardModal() {
   const strokeCountRef = useRef(0);
   const autoWipeRafRef = useRef<number | null>(null);
 
-  // Open 3 seconds after user enters website (skip on dedicated auth page)
+  // Open 3 seconds after intro finishes (skip on dedicated auth page)
   useEffect(() => {
-    if (pathname === "/signin") return;
+    if (pathname === "/signin" || !introCompleted) return;
     const timer = window.setTimeout(() => {
       setOpen(true);
     }, WELCOME_PROMO.delayMs);
 
     return () => window.clearTimeout(timer);
-  }, [pathname]);
+  }, [pathname, introCompleted]);
 
   // Dismiss on Escape
   useEffect(() => {
