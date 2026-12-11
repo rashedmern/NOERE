@@ -73,7 +73,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                   type="button"
                   onClick={onClose}
                   aria-label="Close search"
-                  className="ml-4 inline-flex h-8 w-8 items-center justify-center rounded-full text-[#D8C19A]/75 transition-colors hover:bg-[#08251D]/60 hover:text-[#D8C19A]"
+                  className="ml-4 inline-flex h-8 w-8 items-center justify-center rounded-full text-[#D8C19A]/75 transition-colors hover:bg-white hover:text-[#08251D]"
                 >
                   <X className="h-4 w-4" strokeWidth={1.5} />
                 </button>
@@ -111,7 +111,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                           </p>
                         </div>
                         <ArrowUpRight
-                          className="h-4 w-4 shrink-0 text-[#B78B45] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D8C19A]"
+                          className="h-4 w-4 shrink-0 text-[#B78B45] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
                           strokeWidth={1.5}
                         />
                       </Link>

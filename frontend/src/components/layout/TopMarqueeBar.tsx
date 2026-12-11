@@ -12,7 +12,7 @@ function MarqueeSequence({ prefix }: { prefix: string }) {
       {Array.from({ length: REPEAT_COUNT }).map((_, index) => (
         <span
           key={`${prefix}-${index}`}
-          className="inline-flex items-center gap-6 px-5 text-[10px] font-medium uppercase leading-none tracking-[0.34em] text-[#D8C19A] sm:text-[11px]"
+          className="inline-flex items-center gap-6 px-5 text-[10px] font-medium uppercase leading-none tracking-[0.34em] text-[#08251D] sm:text-[11px]"
         >
           <span>{MARQUEE_TEXT}</span>
           <span
@@ -41,7 +41,7 @@ export function TopMarqueeBar() {
       onMouseLeave={() => setIsPaused(false)}
       role="region"
       aria-label="Brand philosophy announcement"
-      className="noere-marquee-container relative z-50 w-full cursor-pointer overflow-hidden border-b border-[#B78B45]/30 bg-[#123B2C] py-2.5 text-[#D8C19A] transition-colors duration-300 hover:bg-[#0e3024]"
+      className="noere-marquee-container relative z-50 w-full cursor-pointer overflow-hidden border-b border-[#08251D]/12 bg-white py-2.5 text-[#08251D] transition-colors duration-300 hover:bg-neutral-50"
     >
       <div
         className="noere-marquee-track"

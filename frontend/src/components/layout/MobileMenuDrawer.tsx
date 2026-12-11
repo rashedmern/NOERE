@@ -45,7 +45,7 @@ export function MobileMenuDrawer({
                   type="button"
                   onClick={onClose}
                   aria-label="Close mobile menu"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#D8C19A]/80 hover:bg-[#123B2C]"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#D8C19A]/80 transition-colors hover:bg-white hover:text-[#08251D]"
                 >
                   <X className="h-4 w-4" strokeWidth={1.5} />
                 </button>
@@ -62,7 +62,7 @@ export function MobileMenuDrawer({
                     <Link
                       href={item.href}
                       onClick={onClose}
-                      className="font-editorial block text-2xl tracking-wide text-[#D8C19A] transition-colors hover:text-[#B78B45]"
+                      className="font-editorial block text-2xl tracking-wide text-[#D8C19A] transition-colors hover:text-white"
                     >
                       {item.label}
                     </Link>
@@ -74,7 +74,7 @@ export function MobileMenuDrawer({
                             key={sub.href}
                             href={sub.href}
                             onClick={onClose}
-                            className="block text-xs uppercase tracking-[0.18em] text-[#D8C19A]/70 hover:text-[#D8C19A]"
+                            className="block text-xs uppercase tracking-[0.18em] text-[#D8C19A]/70 transition-colors hover:text-white"
                           >
                             {sub.label}
                           </Link>

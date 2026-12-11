@@ -66,7 +66,7 @@ export function MainNavbar({
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Open navigation menu"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#FAF5EA]/90 transition-colors hover:bg-[#123B2C]/80 hover:text-[#D8C19A] lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#FAF5EA]/90 transition-colors hover:bg-white hover:text-[#08251D] lg:hidden"
           >
             <Menu className="h-[19px] w-[19px]" strokeWidth={1.6} />
           </button>
@@ -93,7 +93,7 @@ export function MainNavbar({
                       "group relative inline-flex items-center gap-1.5 py-2 text-[11px] font-medium uppercase tracking-[0.22em] transition-colors duration-300",
                       isActive
                         ? "text-[#FAF5EA]"
-                        : "text-[#FAF5EA]/85 hover:text-[#D8C19A]"
+                        : "text-[#FAF5EA]/85 hover:text-white"
                     )}
                   >
                     <span>{item.label}</span>
@@ -133,7 +133,7 @@ export function MainNavbar({
             onClick={onOpenSearch}
             aria-label="Search fragrances"
             title="Search"
-            className="group relative inline-flex h-9 w-9 items-center justify-center rounded-full text-[#FAF5EA]/90 transition-all duration-300 hover:bg-[#123B2C]/80 hover:text-[#D8C19A]"
+            className="group relative inline-flex h-9 w-9 items-center justify-center rounded-full text-[#FAF5EA]/90 transition-all duration-300 hover:bg-white hover:text-[#08251D]"
           >
             <Search
               className="h-[18px] w-[18px] transition-transform duration-300 group-hover:scale-105"
@@ -145,7 +145,7 @@ export function MainNavbar({
             href="/wishlist"
             aria-label="Wishlist"
             title="Wishlist"
-            className="group relative inline-flex h-9 w-9 items-center justify-center rounded-full text-[#FAF5EA]/90 transition-all duration-300 hover:bg-[#123B2C]/80 hover:text-[#D8C19A]"
+            className="group relative inline-flex h-9 w-9 items-center justify-center rounded-full text-[#FAF5EA]/90 transition-all duration-300 hover:bg-white hover:text-[#08251D]"
           >
             <Heart
               className="h-[18px] w-[18px] transition-transform duration-300 group-hover:scale-105"
@@ -162,7 +162,7 @@ export function MainNavbar({
             href="/account"
             aria-label="Profile"
             title="Profile"
-            className="group relative inline-flex h-9 w-9 items-center justify-center rounded-full text-[#FAF5EA]/90 transition-all duration-300 hover:bg-[#123B2C]/80 hover:text-[#D8C19A]"
+            className="group relative inline-flex h-9 w-9 items-center justify-center rounded-full text-[#FAF5EA]/90 transition-all duration-300 hover:bg-white hover:text-[#08251D]"
           >
             <User
               className="h-[17px] w-[17px] transition-transform duration-300 group-hover:scale-105"
@@ -175,13 +175,13 @@ export function MainNavbar({
             onClick={onOpenCart}
             aria-label="Open shopping cart"
             title="Cart"
-            className="group relative inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-[#FAF5EA]/95 transition-all duration-300 hover:bg-[#123B2C]/80 hover:text-[#D8C19A]"
+            className="group relative inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-[#FAF5EA]/95 transition-all duration-300 hover:bg-white hover:text-[#08251D]"
           >
             <ShoppingBag
               className="h-[17px] w-[17px] transition-transform duration-300 group-hover:scale-105"
               strokeWidth={1.6}
             />
-            <span className="text-[10px] font-semibold tracking-[0.12em] text-[#D8C19A]">
+            <span className="text-[10px] font-semibold tracking-[0.12em] text-[#D8C19A] transition-colors group-hover:text-[#08251D]">
               {cartCount}
             </span>
           </button>
@@ -213,7 +213,7 @@ export function MainNavbar({
                 <Link
                   href="/collections"
                   onClick={() => setCollectionsOpen(false)}
-                  className="mt-5 inline-flex items-center gap-2 border-b border-[#B78B45]/60 pb-1 text-[11px] font-medium uppercase tracking-[0.22em] text-[#D8C19A] transition-colors hover:border-[#D8C19A] hover:text-[#B78B45]"
+                  className="mt-5 inline-flex items-center gap-2 border-b border-[#B78B45]/60 pb-1 text-[11px] font-medium uppercase tracking-[0.22em] text-[#D8C19A] transition-colors hover:border-white hover:text-white"
                 >
                   Explore All Collections
                 </Link>
@@ -233,7 +233,7 @@ export function MainNavbar({
                       className="group block rounded-sm border border-[#D8C19A]/10 bg-[#08251D]/45 p-4 transition-all duration-300 hover:border-[#B78B45]/55 hover:bg-[#08251D]/85"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-medium uppercase tracking-[0.18em] text-[#D8C19A] transition-colors group-hover:text-[#B78B45]">
+                        <span className="text-xs font-medium uppercase tracking-[0.18em] text-[#D8C19A] transition-colors group-hover:text-white">
                           {sub.label}
                         </span>
                         {sub.tag && (

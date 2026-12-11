@@ -1,0 +1,303 @@
+export interface FragranceProduct {
+  id: string;
+  slug: string;
+  name: string;
+  subtitle: string;
+  characterCode: string;
+  characterLine: string;
+  category: "midnight-coast" | "rose-veil" | "duo";
+  featuredInAll?: boolean;
+  concentration: string;
+  volume: string;
+  price: number;
+  notes: {
+    top: string;
+    heart: string;
+    base: string;
+  };
+  image: string;
+  imageAlt: string;
+  hoverImage?: string;
+  hoverImageAlt?: string;
+  imagePosition?: string;
+  hoverImagePosition?: string;
+  href: string;
+}
+
+export const MUST_HAVE_PRODUCTS: FragranceProduct[] = [
+  // Featured 4 in "All Collections" + Category Editions
+  {
+    id: "noere-midnight-coast-01",
+    slug: "midnight-coast",
+    name: "Midnight Coast",
+    subtitle: "For Him · 50 ml",
+    characterCode: "01 · Nocturnal Mineral",
+    characterLine: "Sea salt mist, black bergamot, and smoked coastal driftwood.",
+    category: "midnight-coast",
+    featuredInAll: true,
+    concentration: "32% Pure Extrait",
+    volume: "50 ml",
+    price: 185,
+    notes: {
+      top: "Black Bergamot, Sea Salt Mist",
+      heart: "Crushed Cypress, Coastal Slate",
+      base: "Smoked Driftwood, Dark Ambergris",
+    },
+    image: "/images/hero/noere-midnight-coast-basalt.jpg",
+    imageAlt: "NOÉRÉ Midnight Coast 50 ml bottle framed by volcanic basalt",
+    hoverImage: "/images/hero/noere-midnight-coast-man.jpg",
+    hoverImageAlt: "Character portrait holding NOÉRÉ Midnight Coast flacon",
+    imagePosition: "object-center",
+    hoverImagePosition: "object-[67%_20%]",
+    href: "/collections?scent=midnight-coast",
+  },
+  {
+    id: "noere-rose-veil-02",
+    slug: "rose-veil",
+    name: "Rosé Veil",
+    subtitle: "For Her · 50 ml",
+    characterCode: "02 · Velvet Botanical",
+    characterLine: "Damask rose petals veiled in pink pepper and orris butter.",
+    category: "rose-veil",
+    featuredInAll: true,
+    concentration: "32% Pure Extrait",
+    volume: "50 ml",
+    price: 190,
+    notes: {
+      top: "Pink Pepper, White Dew",
+      heart: "Damask Rose, Velvet Orris",
+      base: "Skin Musk, Cedar Resin",
+    },
+    image: "/images/hero/noere-rose-veil-botanical.jpg",
+    imageAlt: "NOÉRÉ Rosé Veil 50 ml frosted bottle among white florals",
+    hoverImage: "/images/hero/noere-rose-veil-woman.jpg",
+    hoverImageAlt: "Character portrait holding NOÉRÉ Rosé Veil flacon",
+    imagePosition: "object-center",
+    hoverImagePosition: "object-[59%_18%]",
+    href: "/collections?scent=rose-veil",
+  },
+  {
+    id: "noere-duo-set-03",
+    slug: "midnight-rose-duo",
+    name: "The Contrasted Duo",
+    subtitle: "For Him & Her · 2 × 50 ml",
+    characterCode: "03 · Shared Signature Pair",
+    characterLine: "Both full-size 50 ml extraits presented together for layering.",
+    category: "duo",
+    featuredInAll: true,
+    concentration: "2 × 50 ml Extraits",
+    volume: "100 ml Total",
+    price: 345,
+    notes: {
+      top: "Bergamot Mist & Pink Pepper",
+      heart: "Coastal Cypress & Damask Rose",
+      base: "Driftwood Ambergris & Velvet Orris",
+    },
+    image: "/images/hero/noere-duo-card.jpg",
+    imageAlt: "NOÉRÉ Midnight Coast and Rosé Veil full-size bottles on dark slate",
+    imagePosition: "object-center",
+    href: "/collections?category=signature-extraits",
+  },
+  {
+    id: "noere-discovery-coffret-04",
+    slug: "discovery-atomizers",
+    name: "Discovery Atomizers",
+    subtitle: "Travel Atomizers · 2 × 5 ml",
+    characterCode: "04 · Every Vision of You",
+    characterLine: "Two numbered 5 ml fluted travel flacons for pocket ritual.",
+    category: "duo",
+    featuredInAll: true,
+    concentration: "2 × 5 ml Extraits",
+    volume: "10 ml Set",
+    price: 48,
+    notes: {
+      top: "Includes Midnight Coast (5 ml)",
+      heart: "Includes Rosé Veil (5 ml)",
+      base: "Redeemable toward full 50 ml bottle",
+    },
+    image: "/images/hero/noere-atomizers-duo.jpg",
+    imageAlt: "NOÉRÉ Midnight Coast and Rosé Veil 5 ml fluted travel atomizers",
+    imagePosition: "object-center",
+    href: "/collections?category=discovery-sets",
+  },
+
+  // Midnight Coast Additional Editions (fills full 4-col Midnight Coast tab)
+  {
+    id: "noere-mc-pure-elixir-05",
+    slug: "midnight-coast-pure-elixir",
+    name: "Midnight Coast Elixir",
+    subtitle: "Pure Elixir · For Him · 30 ml",
+    characterCode: "Nocturne Reserve",
+    characterLine: "Higher resin concentration in smoked obsidian with brass cap.",
+    category: "midnight-coast",
+    concentration: "38% Pure Elixir",
+    volume: "30 ml",
+    price: 215,
+    notes: {
+      top: "Crushed Black Pepper, Bergamot",
+      heart: "Smoked Cypress, Sea Moss",
+      base: "Aged Oud, Dark Ambergris",
+    },
+    image: "/images/hero/noere-mc-pure-elixir.jpg",
+    imageAlt: "NOÉRÉ Midnight Coast Pure Elixir 30 ml brass-capped obsidian bottle",
+    imagePosition: "object-center",
+    href: "/collections?scent=midnight-coast",
+  },
+  {
+    id: "noere-mc-atomizer-06",
+    slug: "midnight-coast-atomizer",
+    name: "Midnight Coast Atomizer",
+    subtitle: "Travel Atomizer · For Him · 10 ml",
+    characterCode: "Pocket Flacon",
+    characterLine: "Fluted dark obsidian travel cylinder for evening carry.",
+    category: "midnight-coast",
+    concentration: "32% Pure Extrait",
+    volume: "10 ml",
+    price: 58,
+    notes: {
+      top: "Black Bergamot, Sea Salt Mist",
+      heart: "Crushed Cypress, Coastal Slate",
+      base: "Smoked Driftwood, Dark Ambergris",
+    },
+    image: "/images/hero/noere-mc-atomizer.jpg",
+    imageAlt: "NOÉRÉ Midnight Coast 10 ml fluted obsidian travel atomizer",
+    imagePosition: "object-center",
+    href: "/collections?scent=midnight-coast",
+  },
+  {
+    id: "noere-mc-collector-07",
+    slug: "midnight-coast-collector",
+    name: "Midnight Coast Reserve",
+    subtitle: "Collector Edition · For Him · 100 ml",
+    characterCode: "House Signature",
+    characterLine: "Full 100 ml architectural decanter for enduring nocturnal wear.",
+    category: "midnight-coast",
+    concentration: "32% Pure Extrait",
+    volume: "100 ml",
+    price: 265,
+    notes: {
+      top: "Sea Salt, Black Bergamot",
+      heart: "Mineral Slate, Cypress Needle",
+      base: "Driftwood, Resin, Ambergris",
+    },
+    image: "/images/hero/noere-midnight-coast-man.jpg",
+    imageAlt: "NOÉRÉ Midnight Coast Collector Reserve held in editorial portrait",
+    hoverImage: "/images/hero/noere-midnight-coast-basalt.jpg",
+    hoverImageAlt: "NOÉRÉ Midnight Coast flacon framed by volcanic basalt",
+    imagePosition: "object-[67%_20%]",
+    hoverImagePosition: "object-center",
+    href: "/collections?scent=midnight-coast",
+  },
+
+  // Rosé Veil Additional Editions (fills full 4-col Rosé Veil tab)
+  {
+    id: "noere-rv-grand-08",
+    slug: "rose-veil-grand-extrait",
+    name: "Rosé Veil Grand",
+    subtitle: "Grand Extrait · For Her · 100 ml",
+    characterCode: "Collector Decanter",
+    characterLine: "Generous 100 ml frosted rose-champagne sculptural flacon.",
+    category: "rose-veil",
+    concentration: "32% Pure Extrait",
+    volume: "100 ml",
+    price: 275,
+    notes: {
+      top: "Pink Pepper, Morning Dew",
+      heart: "Damask Rose, Florentine Orris",
+      base: "White Musk, Warm Sandalwood",
+    },
+    image: "/images/hero/noere-rv-grand.jpg",
+    imageAlt: "NOÉRÉ Rosé Veil Grand Extrait 100 ml frosted glass decanter",
+    imagePosition: "object-center",
+    href: "/collections?scent=rose-veil",
+  },
+  {
+    id: "noere-rv-mist-09",
+    slug: "rose-veil-silk-mist",
+    name: "Rosé Veil Silk Mist",
+    subtitle: "Hair & Body Mist · For Her · 75 ml",
+    characterCode: "Luminous Veil",
+    characterLine: "Airy alcohol-light mist leaving soft damask rose on hair and skin.",
+    category: "rose-veil",
+    concentration: "Silk Veil Mist",
+    volume: "75 ml",
+    price: 115,
+    notes: {
+      top: "Dewy Peony, Pink Pepper",
+      heart: "Damask Rose Water, Orris",
+      base: "Clean Skin Musk, Blonde Cedar",
+    },
+    image: "/images/hero/noere-rv-mist.jpg",
+    imageAlt: "NOÉRÉ Rosé Veil Silk Veil Mist 75 ml fluted frosted bottle",
+    imagePosition: "object-center",
+    href: "/collections?scent=rose-veil",
+  },
+  {
+    id: "noere-rv-atomizer-10",
+    slug: "rose-veil-atomizer",
+    name: "Rosé Veil Atomizer",
+    subtitle: "Travel Atomizer · For Her · 10 ml",
+    characterCode: "Pocket Flacon",
+    characterLine: "Slender frosted rose-champagne atomizer crafted for handbags.",
+    category: "rose-veil",
+    concentration: "32% Pure Extrait",
+    volume: "10 ml",
+    price: 60,
+    notes: {
+      top: "Pink Pepper, White Dew",
+      heart: "Damask Rose, Velvet Orris",
+      base: "Skin Musk, Cedar Resin",
+    },
+    image: "/images/hero/noere-rv-atomizer.jpg",
+    imageAlt: "NOÉRÉ Rosé Veil 10 ml frosted champagne travel atomizer",
+    imagePosition: "object-center",
+    href: "/collections?scent=rose-veil",
+  },
+
+  // Duo & Coffret Additional Editions (fills full 4-col Duo & Coffret tab)
+  {
+    id: "noere-coffret-box-11",
+    slug: "discovery-gift-coffret",
+    name: "Atelier Gift Coffret",
+    subtitle: "Gift Case · For Him & Her · 2 × 5 ml",
+    characterCode: "Presentation Coffret",
+    characterLine: "Matte deep-forest brass-trimmed presentation box with two 5 ml vials.",
+    category: "duo",
+    concentration: "2 × 5 ml + Case",
+    volume: "10 ml Boxed",
+    price: 68,
+    notes: {
+      top: "Midnight Coast (5 ml Vial)",
+      heart: "Rosé Veil (5 ml Vial)",
+      base: "Brass-Trimmed Velvet Case",
+    },
+    image: "/images/hero/noere-discovery-coffret-card.jpg",
+    imageAlt: "NOÉRÉ Atelier Discovery Coffret box with Midnight Coast and Rosé Veil",
+    imagePosition: "object-center",
+    href: "/collections?category=discovery-sets",
+  },
+  {
+    id: "noere-character-pairing-12",
+    slug: "character-pairing-set",
+    name: "The Character Pairing",
+    subtitle: "Extrait & Mist Set · For Him & Her",
+    characterCode: "Editorial Pairing",
+    characterLine: "Midnight Coast 50 ml paired with Rosé Veil Silk Mist 75 ml.",
+    category: "duo",
+    concentration: "50 ml + 75 ml",
+    volume: "125 ml Set",
+    price: 285,
+    notes: {
+      top: "Black Bergamot & Pink Pepper",
+      heart: "Coastal Cypress & Rose Dew",
+      base: "Smoked Driftwood & Skin Musk",
+    },
+    image: "/images/hero/noere-duo-characters.jpg",
+    imageAlt: "NOÉRÉ Midnight Coast and Rosé Veil character campaign diptych",
+    hoverImage: "/images/hero/noere-duo-card.jpg",
+    hoverImageAlt: "NOÉRÉ Midnight Coast and Rosé Veil duo bottles",
+    imagePosition: "object-center",
+    hoverImagePosition: "object-center",
+    href: "/collections?category=signature-extraits",
+  },
+];

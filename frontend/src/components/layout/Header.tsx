@@ -8,13 +8,14 @@ import { MainNavbar } from "@/components/layout/MainNavbar";
 import { SearchOverlay } from "@/components/layout/SearchOverlay";
 import { CartDrawer } from "@/components/layout/CartDrawer";
 import { MobileMenuDrawer } from "@/components/layout/MobileMenuDrawer";
+import { useCart } from "@/components/providers/CartProvider";
 
 export function Header() {
   const pathname = usePathname();
   const { scrollY } = useScroll();
+  const { cartCount, cartOpen, openCart, closeCart } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [cartOpen, setCartOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -32,15 +33,15 @@ export function Header() {
         <MainNavbar
           scrolled={scrolled}
           wishlistCount={0}
-          cartCount={0}
+          cartCount={cartCount}
           onOpenSearch={() => setSearchOpen(true)}
-          onOpenCart={() => setCartOpen(true)}
+          onOpenCart={openCart}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
         />
       </header>
 
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
-      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
+      <CartDrawer open={cartOpen} onClose={closeCart} />
       <MobileMenuDrawer
         open={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}

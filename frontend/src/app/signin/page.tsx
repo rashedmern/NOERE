@@ -63,7 +63,7 @@ export default function SignInPage() {
         <div>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#D8C19A]/70 transition-colors hover:text-[#FAF5EA]"
+            className="inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#D8C19A]/70 transition-colors hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.6} />
             <span className="hidden sm:inline">Boutique</span>
@@ -152,7 +152,7 @@ export default function SignInPage() {
                     <button
                       type="submit"
                       aria-label="Continue with email"
-                      className="mr-1.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#D8C19A] transition-colors hover:bg-[#123B2C] hover:text-[#FAF5EA]"
+                      className="mr-1.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#D8C19A] transition-colors hover:bg-white hover:text-[#08251D]"
                     >
                       <ArrowRight className="h-4 w-4" strokeWidth={1.7} />
                     </button>
@@ -168,7 +168,7 @@ export default function SignInPage() {
                   <button
                     type="button"
                     onClick={() => setLegalDoc("terms")}
-                    className="underline decoration-[#D8C19A]/40 underline-offset-4 transition-colors hover:text-[#FAF5EA]"
+                    className="underline decoration-[#D8C19A]/40 underline-offset-4 transition-colors hover:text-white"
                   >
                     Terms of service
                   </button>
@@ -230,7 +230,7 @@ export default function SignInPage() {
                     setCode("");
                     setError("");
                   }}
-                  className="mt-5 text-[11px] uppercase tracking-[0.18em] text-[#D8C19A]/70 underline underline-offset-4 transition-colors hover:text-[#FAF5EA]"
+                  className="mt-5 text-[11px] uppercase tracking-[0.18em] text-[#D8C19A]/70 underline underline-offset-4 transition-colors hover:text-white"
                 >
                   Use a different email
                 </button>
@@ -245,7 +245,7 @@ export default function SignInPage() {
         <button
           type="button"
           onClick={() => setLegalDoc("privacy")}
-          className="text-[11px] tracking-wide text-[#D8C19A]/65 underline-offset-4 transition-colors hover:text-[#FAF5EA] hover:underline"
+          className="text-[11px] tracking-wide text-[#D8C19A]/65 underline-offset-4 transition-colors hover:text-white hover:underline"
         >
           Privacy policy
         </button>
@@ -276,7 +276,7 @@ export default function SignInPage() {
                   type="button"
                   onClick={() => setLegalDoc(null)}
                   aria-label="Close legal dialog"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#D8C19A]/75 hover:bg-[#08251D]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#D8C19A]/75 transition-colors hover:bg-white hover:text-[#08251D]"
                 >
                   <X className="h-4 w-4" strokeWidth={1.6} />
                 </button>

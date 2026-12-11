@@ -11,7 +11,8 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, X } from "lucide-react";
 import { WELCOME_PROMO } from "@/constants/navigation";
-import { useIntro } from "@/components/providers/IntroProvider";
+
+const SCRATCH_STORAGE_KEY = "noere_welcome_scratch_revealed_v1";
 
 function drawBrushedChampagneFoil(
   canvas: HTMLCanvasElement,
@@ -96,7 +97,6 @@ function drawBrushedChampagneFoil(
 
 export function ScratchCardModal() {
   const pathname = usePathname();
-  const { introCompleted } = useIntro();
   const [open, setOpen] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -108,15 +108,33 @@ export function ScratchCardModal() {
   const strokeCountRef = useRef(0);
   const autoWipeRafRef = useRef<number | null>(null);
 
-  // Open 3 seconds after intro finishes (skip on dedicated auth page)
+  // Open 3 seconds after load, unless user already scratched/revealed it
   useEffect(() => {
-    if (pathname === "/signin" || !introCompleted) return;
+    if (pathname === "/signin") return;
+    try {
+      if (window.localStorage.getItem(SCRATCH_STORAGE_KEY) === "true") {
+        return;
+      }
+    } catch {
+      // Ignore storage read errors
+    }
+
     const timer = window.setTimeout(() => {
       setOpen(true);
     }, WELCOME_PROMO.delayMs);
 
     return () => window.clearTimeout(timer);
-  }, [pathname, introCompleted]);
+  }, [pathname]);
+
+  // Persist reveal state so it never reappears after being scratched once
+  useEffect(() => {
+    if (!revealed) return;
+    try {
+      window.localStorage.setItem(SCRATCH_STORAGE_KEY, "true");
+    } catch {
+      // Ignore storage write errors
+    }
+  }, [revealed]);
 
   // Dismiss on Escape
   useEffect(() => {
@@ -348,7 +366,7 @@ export function ScratchCardModal() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close welcome scratch card"
-              className="absolute right-5 top-5 inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#123B2C] bg-[#FAF8F4] text-[#08251D] transition-colors duration-200 hover:bg-[#123B2C] hover:text-[#D8C19A] focus:outline-none"
+              className="absolute right-5 top-5 inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#123B2C] bg-[#FAF8F4] text-[#08251D] transition-colors duration-200 hover:bg-white hover:text-[#08251D] focus:outline-none"
             >
               <X className="h-4 w-4" strokeWidth={1.75} />
             </button>

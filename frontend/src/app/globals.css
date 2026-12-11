@@ -142,13 +142,13 @@
 }
 
 .noere-btn-beige::before {
-  background-color: #123b2c;
+  background-color: #ffffff;
 }
 
 .noere-btn-beige:hover,
 .noere-btn-beige:focus-visible {
-  color: #faf5ea;
-  border-color: #b78b45;
+  color: #08251d;
+  border-color: #ffffff;
 }
 
 .noere-btn-forest {
@@ -158,13 +158,13 @@
 }
 
 .noere-btn-forest::before {
-  background-color: #d8c19a;
+  background-color: #ffffff;
 }
 
 .noere-btn-forest:hover,
 .noere-btn-forest:focus-visible {
   color: #08251d;
-  border-color: #d8c19a;
+  border-color: #ffffff;
 }
 
 .noere-btn-emerald-gold {
@@ -174,13 +174,13 @@
 }
 
 .noere-btn-emerald-gold::before {
-  background-color: #b78b45;
+  background-color: #ffffff;
 }
 
 .noere-btn-emerald-gold:hover,
 .noere-btn-emerald-gold:focus-visible {
   color: #08251d;
-  border-color: #b78b45;
+  border-color: #123b2c;
 }
 
 .noere-btn-gold-emerald {
@@ -190,11 +190,11 @@
 }
 
 .noere-btn-gold-emerald::before {
-  background-color: #123b2c;
+  background-color: #ffffff;
 }
 
 .noere-btn-gold-emerald:hover,
 .noere-btn-gold-emerald:focus-visible {
-  color: #d8c19a;
-  border-color: #123b2c;
+  color: #08251d;
+  border-color: #b78b45;
 }
